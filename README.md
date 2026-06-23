@@ -1,4 +1,4 @@
-# Vessify Finance — Transaction Extractor
+# Finance — Transaction Extractor
 
 A tiny, production-shaped personal finance transaction extractor with real
 authentication, multi-tenant data isolation, and cursor-paginated APIs.
