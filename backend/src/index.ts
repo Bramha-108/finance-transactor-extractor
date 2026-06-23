@@ -29,7 +29,19 @@ app.route("/api/transactions", transactions);
 
 app.get("/health", (c) => c.json({ ok: true }));
 
-if (!process.env.VERCEL) {
+app.get("/", (c) =>
+  c.json({
+    status: "ok",
+    message: "Vessify Finance API is running",
+    endpoints: {
+      health: "/health",
+      auth: "/api/auth/*",
+      transactions: "/api/transactions",
+    },
+  }),
+);
+
+if (!process.env.VERCEL && process.env.NODE_ENV !== "test") {
   const port = Number(process.env.PORT ?? 4000);
   serve({ fetch: app.fetch, port }, (info) => {
     console.log(`Vessify Finance API listening on http://localhost:${info.port}`);
